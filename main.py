@@ -8,7 +8,7 @@ LIMIT = 199
 
 
 def main() -> int:
-    text = (HERE / "entry.txt").read_text(encoding="utf-8")
+    text = (HERE / "entry.txt").read_text(encoding="utf-8").rstrip("\n")
     if not text.strip():
         raise SystemExit("entry.txt is empty")
     if "\t" in text:
