@@ -11,6 +11,8 @@ def main() -> int:
     text = (HERE / "entry.txt").read_text(encoding="utf-8")
     if not text.strip():
         raise SystemExit("entry.txt is empty")
+    if "\t" in text:
+        raise SystemExit("entry.txt must not contain tabs")
     if len(text) > LIMIT:
         raise SystemExit(f"entry is {len(text)} chars, over the {LIMIT} cap")
     out = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")) / "entry.txt"
